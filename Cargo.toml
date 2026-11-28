@@ -1,0 +1,18 @@
+[package]
+name = "rhai-httpx"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+authors = ["Liangdi <wu@liangdi.me>"]
+description = "Policy-controlled HTTP package for the rhai scripting language: host allowlist / method whitelist / timeout / redirect & response-size caps"
+repository = "https://github.com/ferrole/rhai-httpx"
+readme = "README.md"
+keywords = ["rhai", "http", "scripting", "plugin", "sandbox"]
+categories = ["network-programming"]
+
+[dependencies]
+base64 = "0.22"
+rhai = { version = "1", features = ["metadata"] }
+# rustls TLS；本 crate 要 blocking 客户端。
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "blocking"] }
